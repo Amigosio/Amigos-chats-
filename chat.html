@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChatParty 💬 – Chat Room</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+</head>
+<body class="chat-page">
+
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo-sm">💬 ChatParty</a>
+      <button class="toggle-sidebar" onclick="toggleSidebar()">☰</button>
+    </div>
+
+    <div class="room-info">
+      <div class="room-badge">🏠 Main Room</div>
+      <p class="room-sub">Everyone's here!</p>
+    </div>
+
+    <div class="online-section">
+      <h4>Online Now 🟢</h4>
+      <ul class="online-list" id="onlineList">
+        <!-- populated by JS -->
+      </ul>
+    </div>
+
+    <div class="sidebar-actions">
+      <a href="truthdare.html" class="side-btn btn-dare">🎯 Truth or Dare</a>
+      <button class="side-btn btn-leave" onclick="leaveChat()">👋 Leave Chat</button>
+    </div>
+  </aside>
+
+  <!-- Main Chat -->
+  <main class="chat-main" id="chatMain">
+    <header class="chat-header">
+      <button class="toggle-sidebar-mobile" onclick="toggleSidebar()">☰</button>
+      <div class="chat-title">
+        <span id="headerEmoji">💬</span>
+        <div>
+          <h2>Main Chat Room</h2>
+          <p class="chat-subtitle" id="chatSubtitle">Loading...</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="truthdare.html" class="header-btn">🎯 Dare</a>
+        <button class="header-btn" onclick="sendRandomSticker()">🎁 Sticker</button>
+      </div>
+    </header>
+
+    <!-- Guest registration modal (if not registered) -->
+    <div class="modal-overlay" id="guestModal">
+      <div class="modal-box">
+        <h2>🎉 Join the Party!</h2>
+        <p>Pick a name & avatar to chat</p>
+        <input type="text" id="modalNameInput" placeholder="Your name..." maxlength="20" autocomplete="off"/>
+        <div class="emoji-grid modal-emoji" id="modalEmojiGrid"></div>
+        <div class="color-swatches modal-colors" id="modalColorSwatches"></div>
+        <button class="btn-join" onclick="registerFromModal()">Join Now! 🚀</button>
+      </div>
+    </div>
+
+    <!-- Messages Area -->
+    <div class="messages-area" id="messagesArea">
+      <div class="day-divider"><span>Today</span></div>
+      <div class="system-msg" id="welcomeMsg">🎊 Welcome to ChatParty! Say hi!</div>
+    </div>
+
+    <!-- Typing indicator -->
+    <div class="typing-indicator" id="typingIndicator" style="display:none">
+      <span id="typingText">Someone is typing</span>
+      <span class="typing-dots"><span>.</span><span>.</span><span>.</span></span>
+    </div>
+
+    <!-- Reactions tray -->
+    <div class="quick-reactions" id="quickReactions">
+      <button onclick="quickReact('🔥')">🔥</button>
+      <button onclick="quickReact('😂')">😂</button>
+      <button onclick="quickReact('💀')">💀</button>
+      <button onclick="quickReact('👀')">👀</button>
+      <button onclick="quickReact('❤️')">❤️</button>
+      <button onclick="quickReact('🤣')">🤣</button>
+    </div>
+
+    <!-- Input Bar -->
+    <div class="input-bar">
+      <button class="emoji-toggle" onclick="toggleEmojiTray()">😊</button>
+      <input 
+        type="text" 
+        id="msgInput" 
+        placeholder="Type something funny... 😂" 
+        maxlength="300"
+        autocomplete="off"
+        onkeydown="handleKey(event)"
+        oninput="handleTyping()"
+      />
+      <button class="send-btn" onclick="sendMessage()">Send 🚀</button>
+    </div>
+
+    <!-- Emoji Tray -->
+    <div class="emoji-tray" id="emojiTray" style="display:none">
+      <div class="emoji-tray-inner" id="emojiTrayInner"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>initChat();</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChatParty 🎯 – Truth or Dare</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+</head>
+<body class="dare-page">
+
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">💬 ChatParty</a>
+    <nav>
+      <a href="chat.html" class="nav-link">💬 Chat Room</a>
+      <a href="truthdare.html" class="nav-link active">🎯 Truth or Dare</a>
+    </nav>
+  </header>
+
+  <main class="dare-main">
+
+    <div class="dare-hero">
+      <h1 class="dare-title">🎯 Truth or Dare</h1>
+      <p class="dare-sub">Fresh questions every spin. No repeats (well… almost). Let the chaos begin! 😈</p>
+    </div>
+
+    <!-- Player Manager -->
+    <div class="player-section">
+      <h3>👥 Who's Playing?</h3>
+      <div class="add-player-row">
+        <input type="text" id="playerNameInput" placeholder="Add player name..." maxlength="15" autocomplete="off" onkeydown="if(event.key==='Enter') addPlayer()"/>
+        <button onclick="addPlayer()" class="btn-add-player">Add +</button>
+      </div>
+      <div class="player-tags" id="playerTags"></div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="tod-arena">
+      
+      <!-- Current Player Indicator -->
+      <div class="current-player-box" id="currentPlayerBox">
+        <div class="current-player-label">Current Player 🎲</div>
+        <div class="current-player-name" id="currentPlayerName">Add players to start!</div>
+      </div>
+
+      <!-- Choice Buttons -->
+      <div class="choice-buttons">
+        <button class="choice-btn truth-btn" onclick="pickTruth()" id="truthBtn">
+          <span class="choice-icon">🤔</span>
+          <span class="choice-label">TRUTH</span>
+          <span class="choice-sub">The whole truth...</span>
+        </button>
+        <div class="or-badge">OR</div>
+        <button class="choice-btn dare-btn" onclick="pickDare()" id="dareBtn">
+          <span class="choice-icon">😈</span>
+          <span class="choice-label">DARE</span>
+          <span class="choice-sub">...nothing but chaos</span>
+        </button>
+      </div>
+
+      <!-- Question Card -->
+      <div class="question-card" id="questionCard" style="display:none">
+        <div class="question-type-badge" id="questionTypeBadge">TRUTH</div>
+        <div class="question-for" id="questionFor"></div>
+        <div class="question-text" id="questionText"></div>
+        <div class="question-actions">
+          <button class="q-btn btn-next" onclick="nextPlayer()">Next Player ➡️</button>
+          <button class="q-btn btn-skip" onclick="skipQuestion()">Skip 🙈</button>
+        </div>
+      </div>
+
+      <!-- Spin button (random player picker) -->
+      <div class="spin-section" id="spinSection">
+        <button class="spin-btn" onclick="spinPlayer()" id="spinBtn">
+          🎲 Spin the Wheel!
+        </button>
+        <p class="spin-hint">Or click Truth / Dare above for current player</p>
+      </div>
+
+    </div>
+
+    <!-- Stats / Score -->
+    <div class="score-board" id="scoreBoard" style="display:none">
+      <h3>📊 Scoreboard</h3>
+      <div class="score-list" id="scoreList"></div>
+      <button class="btn-reset" onclick="resetGame()">🔄 Reset Game</button>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="category-filter">
+      <h4>🎭 Spice Level</h4>
+      <div class="cat-buttons">
+        <button class="cat-btn active" onclick="setCategory('all', this)">🌈 All</button>
+        <button class="cat-btn" onclick="setCategory('funny', this)">😂 Funny</button>
+        <button class="cat-btn" onclick="setCategory('spicy', this)">🌶️ Spicy</button>
+        <button class="cat-btn" onclick="setCategory('awkward', this)">😬 Awkward</button>
+        <button class="cat-btn" onclick="setCategory('wholesome', this)">🥰 Wholesome</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Spin Animation Overlay -->
+  <div class="spin-overlay" id="spinOverlay" style="display:none">
+    <div class="spin-wheel">
+      <div class="spin-inner" id="spinInner">🎲</div>
+    </div>
+    <p class="spin-text" id="spinText">Spinning...</p>
+  </div>
+
+  <!-- Confetti Layer -->
+  <div class="confetti-container" id="confetti"></div>
+
+  <footer class="site-footer">
+    <p>💬 <a href="chat.html">Back to Chat</a> &nbsp;|&nbsp; Made with 💖 & chaos</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>initDare();</script>
+</body>
+</html>

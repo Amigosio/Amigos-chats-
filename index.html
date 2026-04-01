@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChatParty 🎉 – Where Chaos Meets Chat</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+</head>
+<body class="landing-page">
+
+  <!-- Floating background blobs -->
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+  <div class="bg-blob blob4"></div>
+
+  <!-- Confetti layer -->
+  <div class="confetti-container" id="confetti"></div>
+
+  <header class="site-header">
+    <div class="logo">💬 ChatParty</div>
+    <nav>
+      <a href="chat.html" class="nav-link">🚀 Chat Room</a>
+      <a href="truthdare.html" class="nav-link">🎯 Truth or Dare</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="hero-text">
+      <div class="badge bounce">✨ NEW – No boring chats here!</div>
+      <h1 class="hero-title">
+        The <span class="highlight-yellow">Wildest</span><br/>
+        Chat Room <span class="highlight-pink">Ever 🎊</span>
+      </h1>
+      <p class="hero-sub">Register your name, grab your emoji avatar, jump in the chat & play Truth or Dare with your squad. Zero sign-up hassle. 100% vibes.</p>
+
+      <div class="register-card" id="registerCard">
+        <h2>🙋 Who Are You?</h2>
+        <div class="input-group">
+          <input type="text" id="nameInput" placeholder="Enter your name..." maxlength="20" autocomplete="off"/>
+          <div class="emoji-picker">
+            <span class="emoji-label">Pick your avatar:</span>
+            <div class="emoji-grid" id="emojiGrid"></div>
+          </div>
+          <div class="color-picker">
+            <span class="emoji-label">Your color:</span>
+            <div class="color-swatches" id="colorSwatches"></div>
+          </div>
+        </div>
+        <button class="btn-join" id="joinBtn" onclick="registerUser()">
+          Let's Goooo! 🚀
+        </button>
+        <p class="already-in" id="alreadyIn" style="display:none">
+          Welcome back, <strong id="returningName"></strong>! <a href="chat.html">Go to Chat →</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="chat-preview">
+        <div class="preview-msg msg-in">
+          <span class="avatar">🐸</span>
+          <div class="bubble bubble-green">Yo this chat is fire 🔥</div>
+        </div>
+        <div class="preview-msg msg-out">
+          <div class="bubble bubble-pink">Ikr! Truth or Dare next? 🎯</div>
+          <span class="avatar">🦄</span>
+        </div>
+        <div class="preview-msg msg-in">
+          <span class="avatar">🐙</span>
+          <div class="bubble bubble-yellow">DARE ME DARE ME!! 😂</div>
+        </div>
+        <div class="preview-msg msg-out">
+          <div class="bubble bubble-purple">Okay but you asked for it 👀</div>
+          <span class="avatar">🐼</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="features">
+    <div class="feature-card" style="--card-color:#FFE66D">
+      <div class="feat-icon">⚡</div>
+      <h3>Instant Chat</h3>
+      <p>No accounts. No passwords. Just enter your name and start talking!</p>
+    </div>
+    <div class="feature-card" style="--card-color:#FF6B9D">
+      <div class="feat-icon">🎯</div>
+      <h3>Truth or Dare</h3>
+      <p>Fresh questions every time. Spicy, funny & awkward – all in one!</p>
+    </div>
+    <div class="feature-card" style="--card-color:#4ECDC4">
+      <div class="feat-icon">🎨</div>
+      <h3>Custom Avatars</h3>
+      <p>Pick an emoji & color. Stand out in the crowd of chaos!</p>
+    </div>
+    <div class="feature-card" style="--card-color:#A8E6CF">
+      <div class="feat-icon">🔒</div>
+      <h3>No History</h3>
+      <p>Chats disappear when you leave. What happens in ChatParty... 👀</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Made with 💖 chaos & caffeine &nbsp;|&nbsp; <a href="truthdare.html">🎯 Truth or Dare</a> &nbsp;|&nbsp; <a href="chat.html">💬 Chat Room</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>initLanding();</script>
+</body>
+</html>
